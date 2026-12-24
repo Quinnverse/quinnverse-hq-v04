@@ -87,7 +87,7 @@
   <div class="wrap">
     <div class="brand"><span class="logo">Q</span> Quinnverse HQ <span class="eyebrow" style="margin-left:6px">V04</span></div>
     <nav class="nav-links">
-      <a href="#what">是什么</a><a href="#spaces">七空间</a><a href="#xiaoman">小满</a><a href="#screens">界面</a><a href="#evidence">验收</a><a href="#limits">边界</a>
+      <a href="#what">是什么</a><a href="#spaces">七空间</a><a href="#xiaoman">小满</a><a href="#p3">P3</a><a href="#screens">界面</a><a href="#evidence">验收</a><a href="#limits">边界</a>
     </nav>
   </div>
 </header>
@@ -95,17 +95,19 @@
 <main>
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow">Personal CEO Workbench · Isolated V04 / P2</div>
+    <div class="eyebrow">Personal CEO Workbench · Isolated V04 / P3</div>
     <h1>像老板一样看全局，<br>像聊天一样<em>安排工作</em>。</h1>
     <p class="lead">Quinnverse HQ 是一个以单一 Agent「小满」为入口的个人 CEO 工作台：查看项目进展、工作现场、文档、报表、决策与历史，通过自然语言记录想法、确认计划、验收成果。不是 Dashboard 首页，也不是需要手工维护多个系统的管理后台。</p>
     <div class="badges">
-      <span class="badge good">V04 P2 隔离验收</span>
+      <span class="badge good">V04 P3 隔离验收</span>
       <span class="badge">七个空间</span>
       <span class="badge">项目九 Tab</span>
       <span class="badge">单一 Agent 小满</span>
       <span class="badge">L0–L3 确定性控制</span>
       <span class="badge">本地 OSS Codex 只读成功</span>
-      <span class="badge">1333 tests passed</span>
+      <span class="badge">模型配置中心</span>
+      <span class="badge">外部 AI 协作</span>
+      <span class="badge">1340 tests passed</span>
     </div>
     <div class="cta">
       <a class="btn" href="#screens">看界面截图</a>
@@ -157,6 +159,21 @@
     </div>
     <div class="pill-row">
       <span class="pill">项目列表与当前阻塞</span><span class="pill">自然想法记录</span><span class="pill">相似历史检索</span><span class="pill">今日建议</span><span class="pill">下一阶段计划提案</span><span class="pill">想法关联 / 纠正</span><span class="pill">已完成任务经验提取</span><span class="pill">跨会话/重启恢复</span>
+    </div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="wrap">
+    <h2>P3 增补：执行器解耦、模型自由切换与数据治理</h2>
+    <p class="sub">HQ 不绑定 Codex，也不绑定任何单一模型或供应商；小满保持唯一用户沟通入口，HQ 负责确定性治理，后台执行器可替换。所有配置与新增能力均先在隔离环境验证。</p>
+    <div class="grid g3">
+      <div class="card"><div class="k">Executor Adapter</div><h3>执行器可替换</h3><p>统一 <code>hq-executor.v1</code> 接口：标识、能力声明、可用性探测、提交、状态、取消、日志、结果、产物。Codex 是当前唯一真实只读实现；Claude Code、Gemini CLI、DeepSeek、Ollama 仅做只读探测，不伪造提交或成功。</p></div>
+      <div class="card"><div class="k">Model Config</div><h3>模型配置中心</h3><p>区分小满对话、检索、规划与任务执行器；支持角色默认、任务级默认与单次覆盖。默认完全本地、禁止未授权付费；可批量把付费模型选择替换为 DeepSeek 或本地规则；API Key 只读取环境变量，不入库、不进日志与模型上下文。</p></div>
+      <div class="card"><div class="k">External AI</div><h3>外部 AI 协作</h3><p>可粘贴或上传其他 AI 的回答与完整讨论，先保存原文、来源、时间、关联项目与 sha256；重复内容自动去重。自动建议只作为提示，不自动创建或覆盖正式决定、Todo、项目状态；支持从项目或 Todo 生成协作包并复制/导出 Markdown。</p></div>
+      <div class="card"><div class="k">Data Lifecycle</div><h3>数据可备份、可恢复、可导出</h3><p>保留 SQLite；备份、恢复校验、JSON/Markdown 开放格式导出脚本已在隔离库演练；10 万条合成消息压力测试给出真实耗时与磁盘占用；不自动删除原话、决定、成果与审批证据。</p></div>
+      <div class="card"><div class="k">Health</div><h3>系统健康</h3><p>在既有设置弹层查看版本/环境、数据库与附件占用、模型用量（无法获取时明确未知）、执行器连接状态、近期失败任务和备份状态；不增加一级导航、不重做界面。</p></div>
+      <div class="card" style="background:var(--accent-soft);border-color:#c5dcd5"><div class="k">Honest Boundary</div><h3>没有“假成功”</h3><p>未验证的执行器不会显示为可提交；未授权付费 Provider 默认禁用并 fail-closed 降级到本地规则；模型配置 UI 已验收，但尚未全面接管既有对话/规划调用，已在文档中明确列为缺口。</p></div>
     </div>
   </div>
 </section>
@@ -219,10 +236,10 @@
     <h2>真实验收摘要</h2>
     <p class="sub">不把静态代码、HTTP 200 或测试桩当成验收。以下数字来自隔离环境的实际测试与真实交互记录。</p>
     <div class="metrics">
-      <div class="metric"><strong>1333</strong><span>后端完整回归 passed · 33 skipped · 0 failed</span></div>
+      <div class="metric"><strong>1340</strong><span>后端完整回归 passed · 33 skipped · 0 failed</span></div>
       <div class="metric"><strong>9 / 9</strong><span>P2 小满业务闭环浏览器验收 PASS</span></div>
       <div class="metric"><strong>ALL</strong><span>七空间 / 九 Tab / 分屏 / 移动端 / 重启持久化 PASS</span></div>
-      <div class="metric"><strong>0</strong><span>测试桩标记出现在真实 Codex OSS 成功记录中</span></div>
+      <div class="metric"><strong>ALL</strong><span>P3 API 烟测 / UI 验收 / 161 前端单测 PASS</span></div>
     </div>
     <div class="table-wrap" style="margin-top:14px"><table>
       <thead><tr><th>验收项</th><th>结果</th><th>说明</th></tr></thead>
@@ -233,7 +250,9 @@
         <tr><td>真实 Codex CLI 只读</td><td class="ok">SUCCEEDED</td><td>本地 OSS / Ollama provider，隔离 HOME、无账号凭据、无付费 API；exit 0 → 任务 AWAITING_ACCEPTANCE、Todo STARTED；日志明确 sandbox read-only。</td></tr>
         <tr><td>真实失败回传</td><td class="ok">FAILED</td><td>未登录、上下文超限等真实失败均回传 FAILED；不把失败/测试桩显示成完成。</td></tr>
         <tr><td>知识与 GitHub 审计</td><td class="ok">ok:true</td><td>无重复 ID、无完全相同内容；全部 OWNER_ONLY；未认证访问 6 类接口返回 401；README 不代表实际开发进度。</td></tr>
-        <tr><td>契约与调用图</td><td class="ok">通过</td><td>Q01–Q27 契约检查 intact；调用图审计无未门控网络调用。</td></tr>
+        <tr><td>契约与调用图</td><td class="ok">通过</td><td>Q01–Q27 契约检查 intact；调用图审计无未门控网络调用（P3 新增本地探测已登记为 DIAGNOSTIC）。</td></tr>
+        <tr><td>P3 模型配置 / 执行器 / 外部 AI</td><td class="ok">ALL PASS</td><td>未认证 401；付费 Provider 默认禁用并降级至 rules；批量替换需确认；外部 AI 原文哈希去重、不自动建 Todo/决定；协作包可生成/复制/导出；零付费调用。</td></tr>
+        <tr><td>P3 数据治理与健康</td><td class="ok">通过</td><td>隔离库备份/恢复 integrity ok 且 sha256 一致；JSON 1.14MB + Markdown 导出；10 万条合成消息插入 2.654s、DB 49.05MB、项目/时间过滤 0.23ms；设置健康页实测通过。</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -250,6 +269,9 @@
       <div class="limit">OpenAI 托管账号 Codex 成功路径尚未验证；不复制账号凭据、不消耗付费 API。</div>
       <div class="limit">Codex 源码写权限（worktree / Diff / 合入 / 回滚）目前只有设计文档，尚未开放。</div>
       <div class="limit">财务收入/支出缺少真实 ledger 时显示未知，不补零、不编造。</div>
+      <div class="limit">P3 模型配置中心已实现并验收配置/解析/探测/UI，但既有小满对话等调用链尚未全部改为动态路由；其他执行器未实现提交，真实故障转移与取消真实运行未验收。</div>
+      <div class="limit">外部 AI 资料尚未接入小满默认检索；10 万条压力测试使用合成数据，未引入向量库或 FTS；大型附件文件存储迁移未完成。</div>
+      <div class="limit">P3 未部署、未修改日用数据库、未产生任何付费模型调用；真实日用迁移与在线 Demo 仍需 Owner 授权。</div>
     </div>
   </div>
 </section>
