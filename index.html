@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quinnverse HQ V04 — 个人 CEO 工作台</title>
+<meta name="description" content="Quinnverse HQ V04：以单一 Agent 小满为入口的个人 CEO 工作台。七个空间、项目九 Tab、真实甘特图、想法与 Todo/Working 分离、受控 Codex 执行。">
+<style>
+  :root{
+    --paper:#f7f5ef; --panel:#fffdf8; --ink:#1d1c19; --muted:#6c675f; --line:#e4dfd4;
+    --soft:#efece4; --accent:#1f5c55; --accent-soft:#e4efec; --gold:#b1782a;
+    --radius:14px; --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Songti SC",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(247,245,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+  .logo{width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:15px}
+  .nav-links{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+  .hero{padding:82px 0 48px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;font-size:clamp(38px,6vw,64px);line-height:1.06;margin:16px 0 20px;max-width:900px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:19px;color:#423f39;max-width:760px;margin:0 0 26px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+  .badge{font-family:var(--mono);font-size:11px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:#4b4740}
+  .badge.good{border-color:#b8d6cf;background:var(--accent-soft);color:#184a44}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:600;border:1px solid var(--ink);background:var(--ink);color:#fff}
+  .btn:hover{text-decoration:none;opacity:.9}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:0 0 10px}
+  .sub{color:var(--muted);max-width:760px;margin:0 0 28px;font-size:15px}
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h3{margin:0 0 8px;font-size:16px;letter-spacing:-.01em}
+  .card p{margin:0;color:#545049;font-size:14px}
+  .k{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+  .quote{border-left:2px solid var(--ink);padding:6px 0 6px 18px;font-family:var(--serif);font-size:22px;line-height:1.45;color:#2d2b27;margin:26px 0 0;max-width:820px}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .pill{background:var(--soft);border-radius:7px;padding:5px 10px;font-size:13px;color:#4b4740}
+  .shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{padding:12px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+  .shot figcaption span:first-child{color:var(--ink);font-weight:600}
+  .steps{counter-reset:s;display:grid;gap:10px}
+  .step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}
+  .step:before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:#444}
+  .step b{display:block;font-size:14px;margin-bottom:2px}
+  .step span{font-size:13px;color:var(--muted)}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .metric{background:var(--ink);color:#fff;border-radius:var(--radius);padding:20px 18px}
+  .metric strong{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;margin-bottom:5px}
+  .metric span{font-size:12px;color:#cdc9c0}
+  .arch{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;overflow-x:auto}
+  .arch svg{display:block;max-width:100%;height:auto;margin:0 auto}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#fbf9f3}
+  tr:last-child td{border-bottom:0}
+  .ok{color:var(--accent);font-weight:600} .warn{color:var(--gold);font-weight:600}
+  .limits{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .limit{display:flex;gap:10px;font-size:14px;color:#4d4942;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+  .limit:before{content:"○";color:var(--gold);font-size:12px;margin-top:2px}
+  footer{border-top:1px solid var(--line);padding:32px 0 46px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media(max-width:860px){
+    .g3,.g2,.g4,.metrics,.limits{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+    .hero{padding-top:52px}
+  }
+  @media(max-width:560px){.g3,.g2,.g4,.metrics,.limits{grid-template-columns:1fr}.wrap{padding:0 18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="logo">Q</span> Quinnverse HQ <span class="eyebrow" style="margin-left:6px">V04</span></div>
+    <nav class="nav-links">
+      <a href="#what">是什么</a><a href="#spaces">七空间</a><a href="#xiaoman">小满</a><a href="#screens">界面</a><a href="#evidence">验收</a><a href="#limits">边界</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Personal CEO Workbench · Isolated V04 / P2</div>
+    <h1>像老板一样看全局，<br>像聊天一样<em>安排工作</em>。</h1>
+    <p class="lead">Quinnverse HQ 是一个以单一 Agent「小满」为入口的个人 CEO 工作台：查看项目进展、工作现场、文档、报表、决策与历史，通过自然语言记录想法、确认计划、验收成果。不是 Dashboard 首页，也不是需要手工维护多个系统的管理后台。</p>
+    <div class="badges">
+      <span class="badge good">V04 P2 隔离验收</span>
+      <span class="badge">七个空间</span>
+      <span class="badge">项目九 Tab</span>
+      <span class="badge">单一 Agent 小满</span>
+      <span class="badge">L0–L3 确定性控制</span>
+      <span class="badge">本地 OSS Codex 只读成功</span>
+      <span class="badge">1333 tests passed</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#screens">看界面截图</a>
+      <a class="btn ghost" href="#evidence">看真实验收摘要</a>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>它解决什么问题</h2>
+    <p class="sub">Owner 不需要亲自维护复杂的管理系统：小满负责接住原话、整理想法、检索知识、提出计划；HQ 负责把项目、执行、成果与证据呈现出来，所有正式变更都要经过 Owner 确认。</p>
+    <div class="grid g3">
+      <div class="card"><div class="k">Capture</div><h3>先接住，不丢原话</h3><p>自然语言先落库：原话、时间、来源、附件与会话上下文；模型不可用时仍保留回执。想法不会被自动转成 Todo 或项目。</p></div>
+      <div class="card"><div class="k">Organize</div><h3>正式变更必须确认</h3><p>小满只能提出变更建议；创建 Todo、关联项目、纠正理解、调整排期都需要预览、可修改、Owner 明确确认，重要变更可追溯与撤销。</p></div>
+      <div class="card"><div class="k">Execute</div><h3>真实证据才算工作</h3><p>Todo 是尚未启动的计划；Working 必须有真实开始/执行记录。Codex 执行失败回传 FAILED，成功进入等待 Owner 验收，不自动标完成。</p></div>
+    </div>
+    <p class="quote">“记录想法是项目里哪个 tab？然后开发吧。”<br><span style="font-family:var(--sans);font-size:13px;color:var(--muted)">— Owner 确认 V04 设计方向的原话</span></p>
+  </div>
+</section>
+
+<section id="spaces">
+  <div class="wrap">
+    <h2>七个空间，一个事实源</h2>
+    <p class="sub">统一浅色侧边栏、克制组件、文档式阅读体验；桌面优先，同时支持移动端逐层导航与状态恢复。</p>
+    <div class="grid g3">
+      <div class="card"><div class="k">01</div><h3>小满</h3><p>默认入口。多个独立讨论主题，消息/草稿/上下文隔离；支持记录想法、查知识与决策、安排工作、可选分屏。</p></div>
+      <div class="card"><div class="k">02</div><h3>项目</h3><p>项目列表只展示名称。九个 Tab：概览 / 功能 / 时间线 / 想法 / 工作 / 成果 / 文档 / 决策 / 记录。</p></div>
+      <div class="card"><div class="k">03</div><h3>正在工作 Working</h3><p>已经启动的真实执行：执行者、过程日志、阻塞/失败、交付物、等待验收与真实结果。</p></div>
+      <div class="card"><div class="k">04</div><h3>Todo</h3><p>尚未启动的正式计划，不是想法收集箱。Owner 确认计划后才生成 OPEN Todo，不制造无意义逾期压力。</p></div>
+      <div class="card"><div class="k">05</div><h3>文档与知识</h3><p>文档目录、全文搜索、版本记录、项目关联、原始证据、知识库与 GitHub 只读快照、全球想法收集箱。</p></div>
+      <div class="card"><div class="k">06</div><h3>报表</h3><p>项目进度、成果、日报/周报/月报/年报；缺失数据显式展示，不编造、不随意补零。</p></div>
+      <div class="card"><div class="k">07</div><h3>工作记录</h3><p>时间轴与表格切换，查看谁在何时做了什么、产生什么成果、发生哪些变更，并可下钻至原始证据。</p></div>
+      <div class="card" style="background:var(--accent-soft);border-color:#c5dcd5"><div class="k">Principle</div><h3>不制造假进度</h3><p>功能树分开记录规划、实现、测试、验收、部署、Owner 掌握；没有部署证据就不显示已上线；README 不等于是实际开发进度。</p></div>
+      <div class="card" style="background:var(--soft)"><div class="k">Split View</div><h3>可选分屏阅读</h3><p>对话与文档、报表、项目、执行结果并排；可拖动宽度、全屏、关闭，刷新与返回保留原会话状态。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="xiaoman">
+  <div class="wrap">
+    <h2>小满：从一句话到受控闭环</h2>
+    <p class="sub">仍然只保留一个主 Agent。战略、产品、技术、设计、市场、商务、财务、研究等能力通过后台 Skills 与现有工具提供，不重建 Agent 框架。</p>
+    <div class="steps">
+      <div class="step"><div><b>L0 · 自动记录</b><span>原话、时间、附件、来源会话先保存，不依赖模型成功；模型故障时原话仍在。</span></div></div>
+      <div class="step"><div><b>L1 · 自动整理</b><span>提取想法、建议分类、关联历史知识；明确区分用户原话与 AI 理解，支持自然语言纠正并保留修订版本。</span></div></div>
+      <div class="step"><div><b>L2 · 业务变更</b><span>创建正式 Todo、关联项目、修改排期/优先级/决定必须预览、可修改、明确确认；模糊表达进入待确认事项。</span></div></div>
+      <div class="step"><div><b>L3 · 实际执行</b><span>开发、部署、发邮件等工具调用必须经过确定性权限校验与授权范围检查；当前只开放受控 Codex 只读分析。</span></div></div>
+    </div>
+    <div class="pill-row">
+      <span class="pill">项目列表与当前阻塞</span><span class="pill">自然想法记录</span><span class="pill">相似历史检索</span><span class="pill">今日建议</span><span class="pill">下一阶段计划提案</span><span class="pill">想法关联 / 纠正</span><span class="pill">已完成任务经验提取</span><span class="pill">跨会话/重启恢复</span>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>界面预览</h2>
+    <p class="sub">以下均为隔离环境中的真实运行截图（已脱敏，仅展示 Quinnverse HQ 自身项目与公开设计契约；不含个人知识库、私有仓库内容或真实日用数据）。</p>
+    <div class="grid g2">
+      <figure class="shot"><img src="assets/xiaoman.png" alt="小满默认页" loading="lazy"><figcaption><span>小满 · 默认讨论</span><span>原话先落库 · 讨论隔离</span></figcaption></figure>
+      <figure class="shot"><img src="assets/feature-tree.png" alt="项目功能树" loading="lazy"><figcaption><span>项目 · 功能树</span><span>六个独立状态 · 证据驱动</span></figcaption></figure>
+      <figure class="shot"><img src="assets/gantt.png" alt="项目甘特时间线" loading="lazy"><figcaption><span>项目 · 甘特时间线</span><span>计划与实际 · 缺失显示未知</span></figcaption></figure>
+      <figure class="shot"><img src="assets/doc-split.png" alt="文档分屏阅读" loading="lazy"><figcaption><span>项目 · 文档与分屏阅读</span><span>按真实 ID 打开 · 版本记录</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <h2>技术结构</h2>
+    <p class="sub">优先复用现有 Runtime、记忆、知识检索与审批机制，不重建 Agent 框架；只做隔离开发，不连接日用数据库。</p>
+    <div class="arch" aria-label="架构图">
+      <svg width="920" height="250" viewBox="0 0 920 250" role="img" aria-label="Quinnverse HQ 架构示意图">
+        <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8b8478"/></marker></defs>
+        <g font-family="-apple-system,PingFang SC,sans-serif" font-size="13" fill="#1d1c19">
+          <rect x="18" y="70" width="170" height="110" rx="12" fill="#fffdf8" stroke="#e4dfd4"/>
+          <text x="34" y="95" font-weight="700">Owner</text><text x="34" y="117" font-size="12" fill="#6c675f">自然语言 · 手动操作</text><text x="34" y="136" font-size="12" fill="#6c675f">预览 · 修改 · 确认</text>
+          <rect x="250" y="38" width="200" height="174" rx="12" fill="#e4efec" stroke="#b8d6cf"/>
+          <text x="268" y="64" font-weight="700" fill="#184a44">小满（单 Agent）</text>
+          <text x="268" y="88" font-size="12" fill="#2c5d56">L0 原话落库 · L1 整理</text>
+          <text x="268" y="107" font-size="12" fill="#2c5d56">L2 提案确认 · L3 工具校验</text>
+          <text x="268" y="132" font-size="12" fill="#2c5d56">项目列表 / 相似历史</text>
+          <text x="268" y="151" font-size="12" fill="#2c5d56">计划建议 / 经验提取</text>
+          <text x="268" y="170" font-size="12" fill="#2c5d56">受控 Codex 只读执行</text>
+          <rect x="510" y="28" width="190" height="82" rx="12" fill="#fffdf8" stroke="#e4dfd4"/>
+          <text x="528" y="53" font-weight="700">业务事实源</text><text x="528" y="75" font-size="12" fill="#6c675f">项目 · 功能 · 阶段 · 决策</text><text x="528" y="93" font-size="12" fill="#6c675f">Todo · 任务 · 工作日志</text>
+          <rect x="510" y="132" width="190" height="80" rx="12" fill="#fffdf8" stroke="#e4dfd4"/>
+          <text x="528" y="157" font-weight="700">知识与只读资产</text><text x="528" y="179" font-size="12" fill="#6c675f">文档 · 版本 · 项目关联</text><text x="528" y="197" font-size="12" fill="#6c675f">知识库 · GitHub 快照</text>
+          <rect x="752" y="62" width="150" height="112" rx="12" fill="#fffdf8" stroke="#e4dfd4"/>
+          <text x="770" y="88" font-weight="700">执行与审批</text><text x="770" y="110" font-size="12" fill="#6c675f">CSRF · 确认</text><text x="770" y="129" font-size="12" fill="#6c675f">权限校验 · 回执</text><text x="770" y="148" font-size="12" fill="#6c675f">撤销 · 事件审计</text>
+          <line x1="188" y1="125" x2="248" y2="125" stroke="#8b8478" stroke-width="1.4" marker-end="url(#a)"/>
+          <line x1="450" y1="115" x2="508" y2="80" stroke="#8b8478" stroke-width="1.4" marker-end="url(#a)"/>
+          <line x1="450" y1="145" x2="508" y2="170" stroke="#8b8478" stroke-width="1.4" marker-end="url(#a)"/>
+          <line x1="700" y1="90" x2="750" y2="108" stroke="#8b8478" stroke-width="1.4" marker-end="url(#a)"/>
+          <line x1="700" y1="170" x2="750" y2="140" stroke="#8b8478" stroke-width="1.4" marker-end="url(#a)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="grid g4" style="margin-top:14px">
+      <div class="card"><div class="k">Backend</div><h3>FastAPI + SQLite</h3><p>复用既有 Runtime/Governance；V04 新增 office_nl、office_owner、office_knowledge、office_codex 等模块。</p></div>
+      <div class="card"><div class="k">Frontend</div><h3>React + Vite</h3><p>Craft 基线、七空间、九个项目 Tab、可选分屏与移动端逐层导航；环境变量 focus 构建。</p></div>
+      <div class="card"><div class="k">Local Model</div><h3>Ollama</h3><p>本机运行本地模型；隔离启动默认通过本地 OSS provider 驱动真实 Codex CLI 只读任务，无付费 API。</p></div>
+      <div class="card"><div class="k">Isolation</div><h3>独立环境</h3><p>独立目录、端口、SQLite；不读写真实日用库；不复制 Codex 账号凭据；发布内容不含真实数据。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence">
+  <div class="wrap">
+    <h2>真实验收摘要</h2>
+    <p class="sub">不把静态代码、HTTP 200 或测试桩当成验收。以下数字来自隔离环境的实际测试与真实交互记录。</p>
+    <div class="metrics">
+      <div class="metric"><strong>1333</strong><span>后端完整回归 passed · 33 skipped · 0 failed</span></div>
+      <div class="metric"><strong>9 / 9</strong><span>P2 小满业务闭环浏览器验收 PASS</span></div>
+      <div class="metric"><strong>ALL</strong><span>七空间 / 九 Tab / 分屏 / 移动端 / 重启持久化 PASS</span></div>
+      <div class="metric"><strong>0</strong><span>测试桩标记出现在真实 Codex OSS 成功记录中</span></div>
+    </div>
+    <table style="margin-top:14px">
+      <thead><tr><th>验收项</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>小满业务闭环</td><td class="ok">9 PASS</td><td>项目列表、项目阻塞、自然想法记录、相似历史、今日建议、计划提案、UI 预览修改确认、讨论切换/刷新、经验提取。</td></tr>
+        <tr><td>七空间 / 项目九 Tab</td><td class="ok">ALL PASS</td><td>只读审计干净隔离库：七入口、默认小满、无 Dashboard、功能树、甘特、决策、记录、文档分屏全屏刷新、知识点开、GitHub 非进度声明。</td></tr>
+        <tr><td>关联与纠正</td><td class="ok">ALL PASS</td><td>“把刚才的想法关联到 HQ，不安排开发”仅建立关联；纠正理解保留原话与版本，后续查询采用纠正后理解。</td></tr>
+        <tr><td>真实 Codex CLI 只读</td><td class="ok">SUCCEEDED</td><td>本地 OSS / Ollama provider，隔离 HOME、无账号凭据、无付费 API；exit 0 → 任务 AWAITING_ACCEPTANCE、Todo STARTED；日志明确 sandbox read-only。</td></tr>
+        <tr><td>真实失败回传</td><td class="ok">FAILED</td><td>未登录、上下文超限等真实失败均回传 FAILED；不把失败/测试桩显示成完成。</td></tr>
+        <tr><td>知识与 GitHub 审计</td><td class="ok">ok:true</td><td>无重复 ID、无完全相同内容；全部 OWNER_ONLY；未认证访问 6 类接口返回 401；README 不代表实际开发进度。</td></tr>
+        <tr><td>契约与调用图</td><td class="ok">通过</td><td>Q01–Q27 契约检查 intact；调用图审计无未门控网络调用。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>当前边界（诚实说明）</h2>
+    <p class="sub">V04 目前是隔离验收版，不是已签收的日用生产系统。以下限制不隐藏：</p>
+    <div class="limits">
+      <div class="limit">真实日用数据库迁移尚未执行；本页展示的是隔离环境与脱敏截图。</div>
+      <div class="limit">Owner 尚未做最终体验签收；未部署生产、未写日用库、未向外部工具发送任何内容。</div>
+      <div class="limit">本地 OSS Codex 只读成功验证的是执行、隔离与回传链路及最小输出，不代表复杂源码分析质量。</div>
+      <div class="limit">OpenAI 托管账号 Codex 成功路径尚未验证；不复制账号凭据、不消耗付费 API。</div>
+      <div class="limit">Codex 源码写权限（worktree / Diff / 合入 / 回滚）目前只有设计文档，尚未开放。</div>
+      <div class="limit">财务收入/支出缺少真实 ledger 时显示未知，不补零、不编造。</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Quinnverse HQ V04 · 个人 CEO 工作台 · 静态展示页</div>
+    <div>本页仅展示脱敏产品说明与验收摘要，不含个人知识库、私有仓库内容、真实日用数据或登录凭据。</div>
+  </div>
+</footer>
+</body>
+</html>
